@@ -13,3 +13,7 @@ target/
 .classpath
 .project
 .settings/
+
+# Arquivos com variáveis de ambiente
+.env
+.env.*

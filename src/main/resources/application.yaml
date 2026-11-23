@@ -1,3 +1,8 @@
 spring:
   application:
     name: lojapersonalizados
+
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/loja_personalizados
+    username: loja
+    password: ${POSTGRES_PASSWORD}
