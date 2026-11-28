@@ -73,4 +73,32 @@ public Produto buscarProdutoPorId(Long id) {
     return produtos.get(0);
 }
 
+public int atualizarProduto(Produto produto) {
+
+    String sql = """
+        UPDATE produto
+        SET nome = ?, categoria = ?, descricao = ?,
+            preco = ?, quantidade = ?
+        WHERE id = ?
+        """;
+
+    return jdbcTemplate.update(
+        sql,
+        produto.getNome(),
+        produto.getCategoria(),
+        produto.getDescricao(),
+        produto.getPreco(),
+        produto.getQuantidade(),
+        produto.getId()
+    );
 }
+
+public int excluirProduto(Long id) {
+
+    String sql = "DELETE FROM produto WHERE id = ?";
+
+    return jdbcTemplate.update(sql, id);
+}
+
+}
+    
