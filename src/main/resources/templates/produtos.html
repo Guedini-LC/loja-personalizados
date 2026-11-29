@@ -8,6 +8,9 @@
 <body>
 
     <h1>Produtos cadastrados</h1>
+    <p th:if="${param.erro != null}">
+        O produto não foi encontrado. Ele pode já ter sido excluído.
+    </p>
     <a th:href="@{/produtos/novo}">Cadastrar novo produto</a>
 
     <p th:if="${#lists.isEmpty(produtos)}">
@@ -23,19 +26,36 @@
                 <th>Descrição</th>
                 <th>Preço</th>
                 <th>Quantidade</th>
+                <th>Ações</th>
             </tr>
         </thead>
 
-        <tbody>
-            <tr th:each="produto : ${produtos}">
-                <td th:text="${produto.id}"></td>
-                <td th:text="${produto.nome}"></td>
-                <td th:text="${produto.categoria}"></td>
-                <td th:text="${produto.descricao}"></td>
-                <td th:text="${produto.preco}"></td>
-                <td th:text="${produto.quantidade}"></td>
-            </tr>
-        </tbody>
+       <tbody>
+    <tr th:each="produto : ${produtos}">
+        <td th:text="${produto.id}"></td>
+        <td th:text="${produto.nome}"></td>
+        <td th:text="${produto.categoria}"></td>
+        <td th:text="${produto.descricao}"></td>
+        <td th:text="${produto.preco}"></td>
+        <td th:text="${produto.quantidade}"></td>
+
+        <td>
+            <a th:href="@{/produtos/{id}/editar(id=${produto.id})}">
+                Editar
+            </a>
+
+            <form th:action="@{/produtos/{id}/excluir(id=${produto.id})}"
+                  method="post"
+                  style="display:inline;">
+
+                <button type="submit"
+                        onclick="return confirm('Deseja realmente excluir este produto?')">
+                    Excluir
+                </button>
+            </form>
+        </td>
+    </tr>
+</tbody>
     </table>
 
     <a href="/">Voltar ao início</a>
