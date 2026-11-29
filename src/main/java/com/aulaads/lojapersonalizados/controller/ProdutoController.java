@@ -52,7 +52,7 @@ public class ProdutoController {
             @RequestParam String nome,
             @RequestParam String categoria,
             @RequestParam String descricao,
-            @RequestParam double preco,
+            @RequestParam BigDecimal preco,
             @RequestParam Integer quantidade,
             Model model) {
 
@@ -93,7 +93,7 @@ public class ProdutoController {
             @RequestParam String nome,
             @RequestParam String categoria,
             @RequestParam String descricao,
-            @RequestParam double preco,
+            @RequestParam BigDecimal preco,
             @RequestParam Integer quantidade,
             Model model) {
 

@@ -10,5 +10,13 @@ spring:
   sql:
     init:
       mode: always
+
+  server:
+    request:
+      header:
+        forwarded:
+          strategy: framework
+    tomcat:
+      use-relative-redirects: true
       
       

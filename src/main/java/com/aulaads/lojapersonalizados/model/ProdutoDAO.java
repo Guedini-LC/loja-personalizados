@@ -43,7 +43,7 @@ public List<Produto> listarProdutos() {
             rs.getString("nome"),
             rs.getString("categoria"),
             rs.getString("descricao"),
-            rs.getDouble("preco"),
+            rs.getBigDecimal("preco"),
             rs.getInt("quantidade")
         )
     );
@@ -68,7 +68,7 @@ public List<Produto> listarProdutos(String busca, String categoria) {
             rs.getString("nome"),
             rs.getString("categoria"),
             rs.getString("descricao"),
-            rs.getDouble("preco"),
+            rs.getBigDecimal("preco"),
             rs.getInt("quantidade")
         ),
         termo,
@@ -96,7 +96,7 @@ public Produto buscarProdutoPorId(Long id) {
             rs.getString("nome"),
             rs.getString("categoria"),
             rs.getString("descricao"),
-            rs.getDouble("preco"),
+            rs.getBigDecimal("preco"),
             rs.getInt("quantidade")
         ),
         id
@@ -134,6 +134,23 @@ public int excluirProduto(Long id) {
     String sql = "DELETE FROM produto WHERE id = ?";
 
     return jdbcTemplate.update(sql, id);
+}
+
+
+public int reduzirEstoque(Long id, int quantidade) {
+
+    String sql = """
+        UPDATE produto
+        SET quantidade = quantidade - ?
+        WHERE id = ? AND quantidade >= ?
+        """;
+
+    return jdbcTemplate.update(
+        sql,
+        quantidade,
+        id,
+        quantidade
+    );
 }
 
 }

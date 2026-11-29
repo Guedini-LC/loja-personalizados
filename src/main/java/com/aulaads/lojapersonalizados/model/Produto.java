@@ -1,17 +1,19 @@
 
 package com.aulaads.lojapersonalizados.model;
 
+import java.math.BigDecimal;
+
 public class Produto {
 
     private Long id;
     private String nome;
     private String categoria;
     private String descricao;
-    private double preco;
+    private BigDecimal preco;
     private Integer quantidade;
 
 public Produto(String nome, String categoria, String descricao,
-               double preco, Integer quantidade) {
+               BigDecimal preco, Integer quantidade) {
     this.nome = nome;
     this.categoria = categoria;
     this.descricao = descricao;
@@ -20,7 +22,7 @@ public Produto(String nome, String categoria, String descricao,
 }
 
 public Produto(Long id, String nome, String categoria,
-               String descricao, double preco, Integer quantidade) {
+               String descricao, BigDecimal preco, Integer quantidade) {
     this(nome, categoria, descricao, preco, quantidade);
     this.id = id;
 }
@@ -41,7 +43,7 @@ public String getDescricao() {
     return descricao;
 }
 
-public double getPreco() {
+public BigDecimal getPreco() {
     return preco;
 }
 

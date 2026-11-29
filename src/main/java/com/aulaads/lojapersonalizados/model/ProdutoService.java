@@ -1,6 +1,7 @@
 
 package com.aulaads.lojapersonalizados.model;
 
+import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.stereotype.Service;
 
@@ -55,7 +56,7 @@ public class ProdutoService {
             throw new IllegalArgumentException(
                 "Produto não encontrado para exclusão."
             );
-        }
+        }   
     }
 
     private void validarProduto(Produto produto) {
@@ -68,13 +69,26 @@ public class ProdutoService {
             throw new IllegalArgumentException("A categoria é obrigatória.");
     }
 
-        if (!Double.isFinite(produto.getPreco()) || produto.getPreco() < 0) {
-            throw new IllegalArgumentException("O preço deve ser válido e não negativo.");
-    }
+        if (produto.getPreco() == null ||
+                produto.getPreco().compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException(
+        "O preço deve ser válido e não negativo."
+    );
+}
 
         if (produto.getQuantidade() == null || produto.getQuantidade() < 0) {
             throw new IllegalArgumentException("A quantidade não pode ser negativa.");
     }
 }
-    
+
+
+public void validarQuantidadeVenda(int quantidade) {
+
+    if (quantidade <= 0) {
+        throw new IllegalArgumentException(
+            "A quantidade da venda deve ser maior que zero."
+        );
+    }
+}
+
 }
