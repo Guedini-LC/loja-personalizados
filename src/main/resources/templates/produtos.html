@@ -8,6 +8,7 @@
 <body>
 
     <h1>Produtos cadastrados</h1>
+    <a th:href="@{/produtos/novo}">Cadastrar novo produto</a>
 
     <p th:if="${#lists.isEmpty(produtos)}">
         Nenhum produto cadastrado.
