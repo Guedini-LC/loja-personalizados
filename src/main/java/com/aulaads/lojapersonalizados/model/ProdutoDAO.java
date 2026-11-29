@@ -49,6 +49,42 @@ public List<Produto> listarProdutos() {
     );
 }
 
+public List<Produto> listarProdutos(String busca, String categoria) {
+
+    String sql = """
+        SELECT * FROM produto
+        WHERE (? = '' OR LOWER(nome) LIKE ?)
+          AND (? = '' OR LOWER(categoria) = ?)
+        ORDER BY id
+        """;
+
+    String termo = busca == null ? "" : busca.trim().toLowerCase();
+    String filtroCategoria = categoria == null ? "" : categoria.trim().toLowerCase();
+
+    return jdbcTemplate.query(
+        sql,
+        (rs, rowNum) -> new Produto(
+            rs.getLong("id"),
+            rs.getString("nome"),
+            rs.getString("categoria"),
+            rs.getString("descricao"),
+            rs.getDouble("preco"),
+            rs.getInt("quantidade")
+        ),
+        termo,
+        "%" + termo + "%",
+        filtroCategoria,
+        filtroCategoria
+    );
+}
+
+public List<String> listarCategorias() {
+
+    String sql = "SELECT DISTINCT categoria FROM produto ORDER BY categoria";
+
+    return jdbcTemplate.queryForList(sql, String.class);
+}
+
 public Produto buscarProdutoPorId(Long id) {
 
     String sql = "SELECT * FROM produto WHERE id = ?";

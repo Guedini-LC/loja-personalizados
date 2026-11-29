@@ -22,10 +22,22 @@ public class ProdutoController {
 
     // Lista os produtos
     @GetMapping("/produtos")
-    public String listarProdutos(Model model) {
-        model.addAttribute("produtos", produtoService.listarProdutos());
+    public String listarProdutos(
+        @RequestParam(required = false) String busca,
+        @RequestParam(required = false) String categoria,
+        Model model) {
+
+        model.addAttribute("produtos",
+            produtoService.listarProdutos(busca, categoria));
+
+        model.addAttribute("categorias",
+            produtoService.listarCategorias());
+
+        model.addAttribute("busca", busca);
+        model.addAttribute("categoriaSelecionada", categoria);
+
         return "produtos";
-    }
+}
 
     // Abre o formulario
     @GetMapping("/produtos/novo")
@@ -41,13 +53,21 @@ public class ProdutoController {
             @RequestParam String categoria,
             @RequestParam String descricao,
             @RequestParam double preco,
-            @RequestParam Integer quantidade) {
+            @RequestParam Integer quantidade,
+            Model model) {
 
         Produto produto = new Produto(
             nome, categoria, descricao, preco, quantidade
         );
 
-        produtoService.inserirProduto(produto);
+        try {
+            produtoService.inserirProduto(produto);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("erro", e.getMessage());
+            model.addAttribute("produto", produto);
+            model.addAttribute("destinoFormulario", "/produtos/salvar");
+        return "formulario-produto";
+    }
         return "redirect:/produtos";
     }
 
@@ -74,23 +94,31 @@ public class ProdutoController {
             @RequestParam String categoria,
             @RequestParam String descricao,
             @RequestParam double preco,
-            @RequestParam Integer quantidade) {
+            @RequestParam Integer quantidade,
+            Model model) {
 
         Produto produto = new Produto(
             id, nome, categoria, descricao, preco, quantidade
         );
 
-        produtoService.atualizarProduto(produto);
+        try {
+            produtoService.atualizarProduto(produto);
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("erro", e.getMessage());
+            model.addAttribute("produto", produto);
+            model.addAttribute("destinoFormulario", "/produtos/" + id + "/editar");
+            return "formulario-produto";
+    }
         return "redirect:/produtos";
     }
 
   @PostMapping("/produtos/{id}/excluir")
-public String excluirProduto(@PathVariable Long id) {
+    public String excluirProduto(@PathVariable Long id) {
 
-    try {
-        produtoService.excluirProduto(id);
-    } catch (IllegalArgumentException e) {
-        return "redirect:/produtos?erro=naoEncontrado";
+        try {
+            produtoService.excluirProduto(id);
+    }   catch (IllegalArgumentException e) {
+            return "redirect:/produtos?erro=naoEncontrado";
     }
 
     return "redirect:/produtos";

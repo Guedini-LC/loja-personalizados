@@ -11,6 +11,8 @@
         Formulario de produto
     </h1>
 
+    <p th:if="${erro != null}" th:text="${erro}"></p>
+
     <form th:action="${destinoFormulario}" method="post">
 
         <label for="nome">Nome:</label>

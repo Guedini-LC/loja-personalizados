@@ -14,6 +14,7 @@ public class ProdutoService {
     }
 
     public void inserirProduto(Produto produto) {
+        validarProduto(produto);
         produtoDAO.inserirProduto(produto);
     }
 
@@ -21,11 +22,21 @@ public class ProdutoService {
         return produtoDAO.listarProdutos();
     }
 
+    public List<Produto> listarProdutos(String busca, String categoria) {
+        return produtoDAO.listarProdutos(busca, categoria);
+    }
+
+    public List<String> listarCategorias() {
+        return produtoDAO.listarCategorias();
+    }
+
     public Produto buscarProdutoPorId(Long id) {
         return produtoDAO.buscarProdutoPorId(id);
     }
 
     public void atualizarProduto(Produto produto) {
+
+        validarProduto(produto);
 
         int linhasAfetadas = produtoDAO.atualizarProduto(produto);
 
@@ -46,4 +57,24 @@ public class ProdutoService {
             );
         }
     }
+
+    private void validarProduto(Produto produto) {
+
+        if (produto.getNome() == null || produto.getNome().isBlank()) {
+            throw new IllegalArgumentException("O nome é obrigatório.");
+    }
+
+        if (produto.getCategoria() == null || produto.getCategoria().isBlank()) {
+            throw new IllegalArgumentException("A categoria é obrigatória.");
+    }
+
+        if (!Double.isFinite(produto.getPreco()) || produto.getPreco() < 0) {
+            throw new IllegalArgumentException("O preço deve ser válido e não negativo.");
+    }
+
+        if (produto.getQuantidade() == null || produto.getQuantidade() < 0) {
+            throw new IllegalArgumentException("A quantidade não pode ser negativa.");
+    }
+}
+    
 }

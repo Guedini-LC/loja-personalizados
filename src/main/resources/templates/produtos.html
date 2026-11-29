@@ -13,8 +13,35 @@
     </p>
     <a th:href="@{/produtos/novo}">Cadastrar novo produto</a>
 
+    <h2>Pesquisar produtos</h2>
+
+    <form th:action="@{/produtos}" method="get">
+
+        <label for="busca">Nome:</label>
+        <input type="text" id="busca" name="busca"
+           th:value="${busca}" placeholder="Nome do produto">
+
+        <label for="categoria">Categoria:</label>
+        <select id="categoria" name="categoria">
+
+            <option value="">Todas as categorias</option>
+
+            <option th:each="categoriaOpcao : ${categorias}"
+                    th:value="${categoriaOpcao}"
+                    th:text="${categoriaOpcao}"
+                    th:selected="${categoriaOpcao == categoriaSelecionada}">
+            </option>
+
+        </select>
+
+        <button type="submit">Pesquisar</button>
+
+        <a th:href="@{/produtos}">Limpar filtros</a>
+
+    </form>
+
     <p th:if="${#lists.isEmpty(produtos)}">
-        Nenhum produto cadastrado.
+        Nenhum produto encontrado.
     </p>
 
     <table th:unless="${#lists.isEmpty(produtos)}" border="1">
