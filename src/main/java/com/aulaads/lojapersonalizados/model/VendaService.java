@@ -4,6 +4,7 @@ package com.aulaads.lojapersonalizados.model;
 import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Set;
 
 import org.springframework.stereotype.Service;
@@ -44,6 +45,8 @@ public class VendaService {
 
         Set<Long> produtosVerificados = new HashSet<>();
 
+        List<Produto> produtosValidados = new ArrayList<>();
+
         // Primeiro, valida os produtos e calcula o total.
         for (int i = 0; i < produtoIds.size(); i++) {
 
@@ -78,6 +81,8 @@ public class VendaService {
                 );
             }
 
+            produtosValidados.add(produto);
+
             BigDecimal subtotal = produto.getPreco().multiply(
                 BigDecimal.valueOf(quantidade)
             );
@@ -94,7 +99,7 @@ public class VendaService {
             Long id = produtoIds.get(i);
             int quantidade = quantidades.get(i);
 
-            Produto produto = produtoDAO.buscarProdutoPorId(id);
+            Produto produto = produtosValidados.get(i);
 
             int linhasAfetadas = produtoDAO.reduzirEstoque(
                 id, quantidade
