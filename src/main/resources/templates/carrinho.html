@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Carrinho - B&B Personalizados</title>
+    <link rel="stylesheet" th:href="@{/index.css}">
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="wrap">
+            <span>B&B Personalizados</span>
+            <span>Seu carrinho de compras</span>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="wrap">
+            <a class="logo" th:href="@{/}">
+                B&B <span>Personalizados</span>
+            </a>
+
+            <nav class="actions">
+                <a th:href="@{/}">Continuar comprando</a>
+                <a th:href="@{/carrinho}">Meu carrinho</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <h1>Meu carrinho</h1>
+
+        <p class="message error"
+           th:if="${erro != null}"
+           th:text="${erro}">
+        </p>
+
+        <section class="panel"
+                 th:if="${param.sucesso != null}">
+            <h2>Compra realizada com sucesso!</h2>
+            <p>Seu pedido de demonstração foi registrado.</p>
+            <a class="button" th:href="@{/}">
+                Voltar à loja
+            </a>
+        </section>
+
+        <section class="panel"
+                 th:if="${#lists.isEmpty(itens) and param.sucesso == null}">
+            <h2>Seu carrinho está vazio</h2>
+            <p>Escolha os produtos que deseja comprar.</p>
+            <a class="button" th:href="@{/}">
+                Ver produtos
+            </a>
+        </section>
+
+        <section th:unless="${#lists.isEmpty(itens)}">
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Quantidade</th>
+                            <th>Preço unitário</th>
+                            <th>Subtotal</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="item : ${itens}">
+                            <td th:text="${item.nome}"></td>
+                            <td th:text="${item.quantidade}"></td>
+
+                            <td th:text="|R$ ${#numbers.formatDecimal(item.preco, 1, 'POINT', 2, 'COMMA')}|">
+                            </td>
+
+                            <td th:text="|R$ ${#numbers.formatDecimal(item.subtotal, 1, 'POINT', 2, 'COMMA')}|">
+                            </td>
+
+                            <td>
+                                <form method="post"
+                                      th:action="@{/carrinho/remover}">
+                                    <input type="hidden"
+                                           name="produtoId"
+                                           th:value="${item.id}">
+
+                                    <button class="secondary" type="submit">
+                                        Remover
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="toolbar">
+                <h2>
+                    Total:
+                    <span th:text="|R$ ${#numbers.formatDecimal(total, 1, 'POINT', 2, 'COMMA')}|">
+                    </span>
+                </h2>
+            </div>
+
+            <form method="post"
+                  th:action="@{/carrinho/finalizar}">
+                <button type="submit">
+                    Confirmar compra
+                </button>
+            </form>
+
+        </section>
+
+        <p>
+            <a th:href="@{/}">
+                ← Continuar comprando
+            </a>
+        </p>
+
+    </main>
+
+    <footer class="layout-footer">
+        <div class="wrap">
+            <p class="copy">
+                © 2026 B&B Personalizados.
+                Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -30,7 +30,9 @@
             </a>
 
             <nav class="actions">
-                <a th:href="@{/produtos}">Ver produtos</a>
+                <a th:href="@{/}">Início</a>
+                <a th:href="@{/carrinho}">Meu carrinho</a>
+                <a th:href="@{/produtos}">Gerenciar produtos</a>
                 <a th:href="@{/vendas/novo}">Nova venda</a>
                 <a th:href="@{/vendas}">Histórico</a>
             </nav>
@@ -39,7 +41,7 @@
     </header>
 
     <!-- BANNER -->
-    <a class="home-banner" th:href="@{/produtos}">
+    <a class="home-banner" href="#catalogo">
         <img th:src="@{/images/banner.png}"
              alt="Conheça nossos produtos personalizados">
     </a>
@@ -53,8 +55,8 @@
             <div class="title">
                 <h2>Nossos produtos</h2>
 
-                <a th:href="@{/produtos}">
-                    Ver todos
+                <a th:href="@{/carrinho}">
+                    Ver meu carrinho
                 </a>
             </div>
 
@@ -108,17 +110,17 @@
                         <img th:if="${#strings.contains(nome, 'mousepad')}"
                              th:src="@{/images/mousepad.jpg}"
                              alt="Mousepad personalizado">
-                        
+
                         <!-- BONÉ -->
                         <img th:if="${#strings.contains(nome, 'boné')
                                 or #strings.contains(nome, 'bone')}"
-                            th:src="@{/images/bone.png}"
-                            alt="Boné personalizado">
+                             th:src="@{/images/bone.png}"
+                             alt="Boné personalizado">
 
                         <!-- CANETA -->
                         <img th:if="${#strings.contains(nome, 'caneta')}"
-                            th:src="@{/images/caneta.jpg}"
-                            alt="Caneta personalizada">
+                             th:src="@{/images/caneta.jpg}"
+                             alt="Caneta personalizada">
 
                     </div>
 
@@ -143,11 +145,33 @@
                         <p th:text="|Estoque: ${produto.quantidade}|">
                         </p>
 
-                        <!-- BOTÃO DE VENDA -->
-                        <a class="btn"
-                           th:href="@{/vendas/novo}">
-                            Registrar venda
-                        </a>
+                        <!-- ADICIONAR AO CARRINHO -->
+                        <form method="post"
+                              th:action="@{/carrinho/adicionar}">
+
+                            <input type="hidden"
+                                   name="produtoId"
+                                   th:value="${produto.id}">
+
+                            <label>
+                                Quantidade:
+
+                                <input type="number"
+                                       name="quantidade"
+                                       min="1"
+                                       th:max="${produto.quantidade}"
+                                       value="1"
+                                       required
+                                       style="width: 65px; padding: 8px;">
+                            </label>
+
+                            <button class="btn"
+                                    type="submit"
+                                    th:disabled="${produto.quantidade <= 0}">
+                                Adicionar ao carrinho
+                            </button>
+
+                        </form>
 
                     </div>
 
@@ -164,6 +188,7 @@
         <div class="wrap">
 
             <div class="fcols">
+
                 <div>
                     <h4 class="logo">
                         B&B <span>Personalizados</span>
@@ -178,7 +203,15 @@
                     <h4>Navegação</h4>
 
                     <p>
-                        <a th:href="@{/produtos}">Produtos</a>
+                        <a th:href="@{/}">Início</a>
+                    </p>
+
+                    <p>
+                        <a th:href="@{/carrinho}">Meu carrinho</a>
+                    </p>
+
+                    <p>
+                        <a th:href="@{/produtos}">Gerenciar produtos</a>
                     </p>
 
                     <p>
@@ -189,6 +222,7 @@
                         <a th:href="@{/vendas}">Histórico de vendas</a>
                     </p>
                 </div>
+
             </div>
 
             <p class="copy">
