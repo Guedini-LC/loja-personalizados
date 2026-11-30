@@ -108,13 +108,17 @@
                         <img th:if="${#strings.contains(nome, 'mousepad')}"
                              th:src="@{/images/mousepad.jpg}"
                              alt="Mousepad personalizado">
+                        
+                        <!-- BONÉ -->
+                        <img th:if="${#strings.contains(nome, 'boné')
+                                or #strings.contains(nome, 'bone')}"
+                            th:src="@{/images/bone.png}"
+                            alt="Boné personalizado">
 
-                        <!-- PRODUTOS SEM IMAGEM ESPECÍFICA -->
-                        <span class="photo-placeholder"
-                              th:if="${#strings.contains(nome, 'boné')
-                                       or #strings.contains(nome, 'caneta')}">
-                            B&B Personalizados
-                        </span>
+                        <!-- CANETA -->
+                        <img th:if="${#strings.contains(nome, 'caneta')}"
+                            th:src="@{/images/caneta.jpg}"
+                            alt="Caneta personalizada">
 
                     </div>
 

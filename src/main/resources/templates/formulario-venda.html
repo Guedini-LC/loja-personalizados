@@ -1,88 +1,251 @@
 
 <!DOCTYPE html>
 <html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Nova Venda</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Registrar Venda - B&B Personalizados</title>
+
+    <link rel="stylesheet" th:href="@{/index.css}">
 </head>
+
 <body>
 
-    <h1>Registrar venda</h1>
-
-    <p th:if="${erro != null}" th:text="${erro}"></p>
-
-    <p th:if="${param.sucesso != null}">
-        Venda registrada com sucesso!
-    </p>
-
-    <form th:action="@{/vendas/salvar}" method="post">
-
-        <h2>Primeiro produto</h2>
-
-        <label for="produto1">Produto:</label>
-
-        <select id="produto1" name="produtoIds" required>
-            <option value="">Selecione um produto</option>
-
-            <option th:each="produto : ${produtos}"
-                    th:value="${produto.id}"
-                    th:text="${produto.nome + ' - Estoque: ' + produto.quantidade}">
-            </option>
-        </select>
-
-        <label for="quantidade1">Quantidade:</label>
-        <input type="number"
-               id="quantidade1"
-               name="quantidades"
-               min="1"
-               value="1"
-               required>
-
-        <h2>Segundo produto (opcional)</h2>
-
-        <label>
-            <input type="checkbox"
-                   id="adicionarSegundo"
-                   onchange="alternarSegundoProduto()">
-            Adicionar outro produto
-        </label>
-
-        <div>
-            <label for="produto2">Produto:</label>
-
-            <select id="produto2" name="produtoIds" disabled required>
-                <option value="">Selecione um produto</option>
-
-                <option th:each="produto : ${produtos}"
-                        th:value="${produto.id}"
-                        th:text="${produto.nome + ' - Estoque: ' + produto.quantidade}">
-                </option>
-            </select>
-
-            <label for="quantidade2">Quantidade:</label>
-            <input type="number"
-                   id="quantidade2"
-                   name="quantidades"
-                   min="1"
-                   value="1"
-                   disabled
-                   required>
+    <!-- BARRA SUPERIOR -->
+    <div class="topbar">
+        <div class="wrap">
+            <span>B&B Personalizados</span>
+            <span>Painel de vendas</span>
         </div>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <div class="wrap">
+
+            <a class="logo" th:href="@{/}">
+                B&B <span>Personalizados</span>
+            </a>
+
+            <nav class="actions">
+                <a th:href="@{/}">Início</a>
+                <a th:href="@{/produtos}">Produtos</a>
+                <a th:href="@{/vendas/novo}">Nova venda</a>
+                <a th:href="@{/vendas}">Histórico</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <main class="container narrow">
 
         <p>
-            <button type="submit">Confirmar venda</button>
+            <a th:href="@{/produtos}">
+                ← Voltar aos produtos
+            </a>
         </p>
 
-    </form>
+        <section class="panel">
 
-    <a th:href="@{/produtos}">Voltar aos produtos</a>
+            <h1>Registrar venda</h1>
 
+            <p>
+                Selecione os produtos e informe
+                as quantidades desejadas.
+            </p>
+
+            <!-- MENSAGEM DE ERRO -->
+            <p class="message error"
+               role="alert"
+               th:if="${erro != null}"
+               th:text="${erro}">
+            </p>
+
+            <!-- MENSAGEM DE SUCESSO -->
+            <p class="message success"
+               role="status"
+               th:if="${param.sucesso != null}">
+                Venda registrada com sucesso!
+            </p>
+
+            <!-- FORMULÁRIO -->
+            <form class="stack"
+                  th:action="@{/vendas/salvar}"
+                  method="post">
+
+                <!-- PRIMEIRO PRODUTO -->
+                <h2>Primeiro produto</h2>
+
+                <label for="produto1">
+                    Produto
+                </label>
+
+                <select id="produto1"
+                        name="produtoIds"
+                        required>
+
+                    <option value="">
+                        Selecione um produto
+                    </option>
+
+                    <option th:each="produto : ${produtos}"
+                            th:value="${produto.id}"
+                            th:text="${produto.nome
+                                + ' - Estoque: '
+                                + produto.quantidade}">
+                    </option>
+
+                </select>
+
+                <label for="quantidade1">
+                    Quantidade
+                </label>
+
+                <input type="number"
+                       id="quantidade1"
+                       name="quantidades"
+                       min="1"
+                       value="1"
+                       required>
+
+                <!-- SEGUNDO PRODUTO -->
+                <h2>Segundo produto (opcional)</h2>
+
+                <label class="checkbox">
+
+                    <input type="checkbox"
+                           id="adicionarSegundo"
+                           onchange="alternarSegundoProduto()">
+
+                    Adicionar outro produto
+
+                </label>
+
+                <div class="stack">
+
+                    <label for="produto2">
+                        Produto
+                    </label>
+
+                    <select id="produto2"
+                            name="produtoIds"
+                            disabled
+                            required>
+
+                        <option value="">
+                            Selecione um produto
+                        </option>
+
+                        <option th:each="produto : ${produtos}"
+                                th:value="${produto.id}"
+                                th:text="${produto.nome
+                                    + ' - Estoque: '
+                                    + produto.quantidade}">
+                        </option>
+
+                    </select>
+
+                    <label for="quantidade2">
+                        Quantidade
+                    </label>
+
+                    <input type="number"
+                           id="quantidade2"
+                           name="quantidades"
+                           min="1"
+                           value="1"
+                           disabled
+                           required>
+
+                </div>
+
+                <!-- BOTÕES -->
+                <div class="actions">
+
+                    <button type="submit">
+                        Confirmar venda
+                    </button>
+
+                    <a class="button secondary"
+                       th:href="@{/produtos}">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <p>
+            <a th:href="@{/vendas}">
+                Consultar histórico de vendas
+            </a>
+        </p>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="layout-footer">
+        <div class="wrap">
+
+            <div class="fcols">
+
+                <div>
+                    <h4 class="logo">
+                        B&B <span>Personalizados</span>
+                    </h4>
+
+                    <p>
+                        Produtos personalizados para
+                        momentos especiais.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Navegação</h4>
+
+                    <p>
+                        <a th:href="@{/}">Início</a>
+                    </p>
+
+                    <p>
+                        <a th:href="@{/produtos}">Produtos</a>
+                    </p>
+
+                    <p>
+                        <a th:href="@{/vendas}">
+                            Histórico de vendas
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+
+            <p class="copy">
+                © 2026 B&B Personalizados.
+                Todos os direitos reservados.
+            </p>
+
+        </div>
+    </footer>
+
+    <!-- CONTROLE DO SEGUNDO PRODUTO -->
     <script>
         function alternarSegundoProduto() {
-            const adicionar = document.getElementById("adicionarSegundo").checked;
 
-            document.getElementById("produto2").disabled = !adicionar;
-            document.getElementById("quantidade2").disabled = !adicionar;
+            const adicionar =
+                document.getElementById("adicionarSegundo").checked;
+
+            document.getElementById("produto2").disabled =
+                !adicionar;
+
+            document.getElementById("quantidade2").disabled =
+                !adicionar;
         }
     </script>
 

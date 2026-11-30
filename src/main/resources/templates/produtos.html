@@ -1,99 +1,239 @@
 
 <!DOCTYPE html>
 <html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Produtos - Loja de Personalizados</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produtos - B&B Personalizados</title>
+
+    <link rel="stylesheet" th:href="@{/index.css}">
 </head>
+
 <body>
 
-    <h1>Produtos cadastrados</h1>
-    <p th:if="${param.erro != null}">
-        O produto não foi encontrado. Ele pode já ter sido excluído.
-    </p>
-    <a th:href="@{/produtos/novo}">Cadastrar novo produto</a>
+    <!-- BARRA SUPERIOR -->
+    <div class="topbar">
+        <div class="wrap">
+            <span>B&B Personalizados</span>
+            <span>Painel de gerenciamento de produtos</span>
+        </div>
+    </div>
 
-    <p>
-        <a th:href="@{/vendas/novo}">Registrar nova venda</a>
-    </p>
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <div class="wrap">
 
-    <p>
-        <a th:href="@{/vendas}">Ver histórico de vendas</a>
-    </p>
-
-    <h2>Pesquisar produtos</h2>
-
-    <form th:action="@{/produtos}" method="get">
-
-        <label for="busca">Nome:</label>
-        <input type="text" id="busca" name="busca"
-           th:value="${busca}" placeholder="Nome do produto">
-
-        <label for="categoria">Categoria:</label>
-        <select id="categoria" name="categoria">
-
-            <option value="">Todas as categorias</option>
-
-            <option th:each="categoriaOpcao : ${categorias}"
-                    th:value="${categoriaOpcao}"
-                    th:text="${categoriaOpcao}"
-                    th:selected="${categoriaOpcao == categoriaSelecionada}">
-            </option>
-
-        </select>
-
-        <button type="submit">Pesquisar</button>
-
-        <a th:href="@{/produtos}">Limpar filtros</a>
-
-    </form>
-
-    <p th:if="${#lists.isEmpty(produtos)}">
-        Nenhum produto encontrado.
-    </p>
-
-    <table th:unless="${#lists.isEmpty(produtos)}" border="1">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nome</th>
-                <th>Categoria</th>
-                <th>Descrição</th>
-                <th>Preço</th>
-                <th>Quantidade</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-
-       <tbody>
-    <tr th:each="produto : ${produtos}">
-        <td th:text="${produto.id}"></td>
-        <td th:text="${produto.nome}"></td>
-        <td th:text="${produto.categoria}"></td>
-        <td th:text="${produto.descricao}"></td>
-        <td th:text="${produto.preco}"></td>
-        <td th:text="${produto.quantidade}"></td>
-
-        <td>
-            <a th:href="@{/produtos/{id}/editar(id=${produto.id})}">
-                Editar
+            <a class="logo" th:href="@{/}">
+                B&B <span>Personalizados</span>
             </a>
 
-            <form th:action="@{/produtos/{id}/excluir(id=${produto.id})}"
-                  method="post"
-                  style="display:inline;">
+            <nav class="actions">
+                <a th:href="@{/}">Início</a>
+                <a th:href="@{/produtos/novo}">Cadastrar produto</a>
+                <a th:href="@{/vendas/novo}">Nova venda</a>
+                <a th:href="@{/vendas}">Histórico</a>
+            </nav>
 
-                <button type="submit"
-                        onclick="return confirm('Deseja realmente excluir este produto?')">
-                    Excluir
-                </button>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+
+        <div class="toolbar">
+            <div>
+                <h1>Produtos cadastrados</h1>
+                <p>Gerencie os produtos e o estoque da loja.</p>
+            </div>
+
+            <a class="button" th:href="@{/produtos/novo}">
+                + Novo produto
+            </a>
+        </div>
+
+        <!-- MENSAGEM DE ERRO -->
+        <p class="message error"
+           th:if="${param.erro != null}">
+            O produto não foi encontrado.
+            Ele pode já ter sido excluído.
+        </p>
+
+        <!-- PESQUISA E FILTROS -->
+        <section class="panel">
+
+            <h2>Pesquisar produtos</h2>
+
+            <form class="stack"
+                  th:action="@{/produtos}"
+                  method="get">
+
+                <label for="busca">
+                    Nome do produto
+                </label>
+
+                <input type="text"
+                       id="busca"
+                       name="busca"
+                       th:value="${busca}"
+                       placeholder="Digite o nome do produto">
+
+                <label for="categoria">
+                    Categoria
+                </label>
+
+                <select id="categoria" name="categoria">
+
+                    <option value="">
+                        Todas as categorias
+                    </option>
+
+                    <option th:each="categoriaOpcao : ${categorias}"
+                            th:value="${categoriaOpcao}"
+                            th:text="${categoriaOpcao}"
+                            th:selected="${categoriaOpcao == categoriaSelecionada}">
+                    </option>
+
+                </select>
+
+                <div class="actions">
+
+                    <button type="submit">
+                        Pesquisar
+                    </button>
+
+                    <a class="button secondary"
+                       th:href="@{/produtos}">
+                        Limpar filtros
+                    </a>
+
+                </div>
+
             </form>
-        </td>
-    </tr>
-</tbody>
-    </table>
 
-    <a href="/">Voltar ao início</a>
+        </section>
+
+        <!-- LISTAGEM -->
+        <section>
+
+            <div class="toolbar">
+                <h2>Lista de produtos</h2>
+            </div>
+
+            <p th:if="${#lists.isEmpty(produtos)}">
+                Nenhum produto encontrado.
+            </p>
+
+            <div class="table-scroll"
+                 th:unless="${#lists.isEmpty(produtos)}">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Categoria</th>
+                            <th>Descrição</th>
+                            <th>Preço</th>
+                            <th>Estoque</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="produto : ${produtos}">
+
+                            <td th:text="${produto.nome}"></td>
+
+                            <td th:text="${produto.categoria}"></td>
+
+                            <td th:text="${produto.descricao}"></td>
+
+                            <td th:text="|R$ ${#numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}|">
+                            </td>
+
+                            <td th:text="${produto.quantidade}"></td>
+
+                            <td>
+                                <div class="actions">
+
+                                    <a class="button secondary"
+                                       th:href="@{/produtos/{id}/editar(id=${produto.id})}">
+                                        Editar
+                                    </a>
+
+                                    <form method="post"
+                                          th:action="@{/produtos/{id}/excluir(id=${produto.id})}"
+                                          onsubmit="return confirm('Deseja realmente excluir este produto?')">
+
+                                        <button class="secondary"
+                                                type="submit">
+                                            Excluir
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- NAVEGAÇÃO -->
+        <div class="toolbar">
+            <a class="button secondary" th:href="@{/}">
+                Voltar ao início
+            </a>
+
+            <a class="button" th:href="@{/vendas/novo}">
+                Registrar venda
+            </a>
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="layout-footer">
+        <div class="wrap">
+
+            <div class="fcols">
+
+                <div>
+                    <h4 class="logo">
+                        B&B <span>Personalizados</span>
+                    </h4>
+
+                    <p>
+                        Produtos personalizados para momentos especiais.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Navegação</h4>
+
+                    <p><a th:href="@{/}">Início</a></p>
+                    <p><a th:href="@{/produtos}">Produtos</a></p>
+                    <p><a th:href="@{/vendas}">Histórico de vendas</a></p>
+                </div>
+
+            </div>
+
+            <p class="copy">
+                © 2026 B&B Personalizados.
+                Todos os direitos reservados.
+            </p>
+
+        </div>
+    </footer>
 
 </body>
 </html>

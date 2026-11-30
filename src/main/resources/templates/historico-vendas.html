@@ -1,63 +1,228 @@
 
 <!DOCTYPE html>
 <html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Histórico de Vendas</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Histórico de Vendas - B&B Personalizados</title>
+
+    <link rel="stylesheet" th:href="@{/index.css}">
 </head>
+
 <body>
 
-    <h1>Histórico de vendas</h1>
-
-    <p th:if="${#lists.isEmpty(vendas)}">
-        Nenhuma venda registrada.
-    </p>
-
-    <div th:each="venda : ${vendas}">
-
-        <h2 th:text="'Venda nº ' + ${venda.id}"></h2>
-
-        <p>
-            Data:
-            <span th:text="${#temporals.format(venda.dataVenda, 'dd/MM/yyyy HH:mm')}"></span>
-        </p>
-
-        <table border="1">
-            <thead>
-                <tr>
-                    <th>Produto</th>
-                    <th>Quantidade</th>
-                    <th>Preço unitário</th>
-                    <th>Subtotal</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr th:each="item : ${itensPorVenda[venda.id]}">
-                    <td th:text="${item.nomeProduto}"></td>
-                    <td th:text="${item.quantidade}"></td>
-                    <td th:text="${item.precoUnitario}"></td>
-                    <td th:text="${item.subtotal}"></td>
-                </tr>
-            </tbody>
-        </table>
-
-        <p>
-            <strong>Total:</strong>
-            R$ <span th:text="${venda.total}"></span>
-        </p>
-
-        <hr>
-
+    <!-- BARRA SUPERIOR -->
+    <div class="topbar">
+        <div class="wrap">
+            <span>B&B Personalizados</span>
+            <span>Painel de vendas</span>
+        </div>
     </div>
 
-    <p>
-        <a th:href="@{/vendas/novo}">Registrar nova venda</a>
-    </p>
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <div class="wrap">
 
-    <p>
-        <a th:href="@{/produtos}">Voltar aos produtos</a>
-    </p>
+            <a class="logo" th:href="@{/}">
+                B&B <span>Personalizados</span>
+            </a>
+
+            <nav class="actions">
+                <a th:href="@{/}">Início</a>
+                <a th:href="@{/produtos}">Produtos</a>
+                <a th:href="@{/vendas/novo}">Nova venda</a>
+                <a th:href="@{/vendas}">Histórico</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container">
+
+        <div class="toolbar">
+
+            <div>
+                <h1>Histórico de vendas</h1>
+                <p>
+                    Consulte as vendas realizadas
+                    e os produtos vendidos.
+                </p>
+            </div>
+
+            <a class="button" th:href="@{/vendas/novo}">
+                + Nova venda
+            </a>
+
+        </div>
+
+        <!-- HISTÓRICO VAZIO -->
+        <section class="panel"
+                 th:if="${#lists.isEmpty(vendas)}">
+
+            <h2>Nenhuma venda registrada</h2>
+
+            <p>
+                Ainda não existem vendas cadastradas.
+                Quando a primeira venda for realizada,
+                ela aparecerá aqui.
+            </p>
+
+            <a class="button"
+               th:href="@{/vendas/novo}">
+                Registrar primeira venda
+            </a>
+
+        </section>
+
+        <!-- VENDAS REGISTRADAS -->
+        <section class="panel"
+                 th:each="venda : ${vendas}">
+
+            <!-- IDENTIFICAÇÃO DA VENDA -->
+            <div class="toolbar">
+
+                <div>
+                    <h2 th:text="|Venda nº ${venda.id}|">
+                        Venda
+                    </h2>
+
+                    <p>
+                        <strong>Data:</strong>
+
+                        <span th:text="${#temporals.format(
+                            venda.dataVenda,
+                            'dd/MM/yyyy HH:mm')}">
+                        </span>
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- ITENS DA VENDA -->
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Quantidade</th>
+                            <th>Preço unitário</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="item : ${itensPorVenda[venda.id]}">
+
+                            <td th:text="${item.nomeProduto}">
+                            </td>
+
+                            <td th:text="${item.quantidade}">
+                            </td>
+
+                            <td th:text="|R$ ${#numbers.formatDecimal(
+                                item.precoUnitario,
+                                1, 'POINT', 2, 'COMMA')}|">
+                            </td>
+
+                            <td th:text="|R$ ${#numbers.formatDecimal(
+                                item.subtotal,
+                                1, 'POINT', 2, 'COMMA')}|">
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- TOTAL DA VENDA -->
+            <div class="toolbar">
+
+                <h3>
+                    Total da venda:
+                    <span th:text="|R$ ${#numbers.formatDecimal(
+                        venda.total,
+                        1, 'POINT', 2, 'COMMA')}|">
+                    </span>
+                </h3>
+
+            </div>
+
+        </section>
+
+        <!-- NAVEGAÇÃO -->
+        <div class="toolbar">
+
+            <a class="button secondary"
+               th:href="@{/produtos}">
+                Voltar aos produtos
+            </a>
+
+            <a class="button"
+               th:href="@{/vendas/novo}">
+                Registrar nova venda
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="layout-footer">
+
+        <div class="wrap">
+
+            <div class="fcols">
+
+                <div>
+                    <h4 class="logo">
+                        B&B <span>Personalizados</span>
+                    </h4>
+
+                    <p>
+                        Produtos personalizados para
+                        momentos especiais.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Navegação</h4>
+
+                    <p>
+                        <a th:href="@{/}">Início</a>
+                    </p>
+
+                    <p>
+                        <a th:href="@{/produtos}">Produtos</a>
+                    </p>
+
+                    <p>
+                        <a th:href="@{/vendas/novo}">
+                            Registrar venda
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p class="copy">
+                © 2026 B&B Personalizados.
+                Todos os direitos reservados.
+            </p>
+
+        </div>
+
+    </footer>
 
 </body>
 </html>
