@@ -1,16 +1,199 @@
+
 <!DOCTYPE html>
 <html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loja de Personalizados</title>
+
+    <title>B&B Personalizados</title>
+
+    <link rel="stylesheet" th:href="@{/index.css}">
 </head>
+
 <body>
-    <h1>Bem-vindo à Loja de Personalizados!</h1>
 
-    <p>Canecas, camisetas e presentes personalizados.</p>
+    <!-- BARRA SUPERIOR -->
+    <div class="topbar">
+        <div class="wrap">
+            <span>B&B Personalizados</span>
+            <span>Produtos feitos especialmente para você!</span>
+        </div>
+    </div>
 
-    <p>Nosso primeiro site utilizando Spring Boot e Thymeleaf!</p>
-    <a th:href="@{/produtos}">Ver produtos</a>
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <div class="wrap">
+
+            <a class="logo" th:href="@{/}">
+                B&B <span>Personalizados</span>
+            </a>
+
+            <nav class="actions">
+                <a th:href="@{/produtos}">Ver produtos</a>
+                <a th:href="@{/vendas/novo}">Nova venda</a>
+                <a th:href="@{/vendas}">Histórico</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- BANNER -->
+    <a class="home-banner" th:href="@{/produtos}">
+        <img th:src="@{/images/banner.png}"
+             alt="Conheça nossos produtos personalizados">
+    </a>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="wrap catalog-main">
+
+        <!-- CATÁLOGO -->
+        <section id="catalogo">
+
+            <div class="title">
+                <h2>Nossos produtos</h2>
+
+                <a th:href="@{/produtos}">
+                    Ver todos
+                </a>
+            </div>
+
+            <!-- MENSAGEM QUANDO NÃO HÁ PRODUTOS -->
+            <p th:if="${#lists.isEmpty(produtos)}">
+                Nenhum produto cadastrado no momento.
+            </p>
+
+            <!-- GRADE DE PRODUTOS -->
+            <div class="grid">
+
+                <!-- CARD DE CADA PRODUTO -->
+                <article class="card"
+                         th:each="produto : ${produtos}">
+
+                    <!-- IMAGEM -->
+                    <div class="thumb"
+                         th:with="nome=${#strings.toLowerCase(produto.nome)}">
+
+                        <!-- CANECA -->
+                        <img th:if="${#strings.contains(nome, 'caneca')}"
+                             th:src="@{/images/canecanatal.jpg}"
+                             alt="Caneca personalizada">
+
+                        <!-- CAMISA -->
+                        <img th:if="${#strings.contains(nome, 'camisa')}"
+                             th:src="@{/images/camisanatal.jpg}"
+                             alt="Camisa personalizada">
+
+                        <!-- AGENDA -->
+                        <img th:if="${#strings.contains(nome, 'agenda')}"
+                             th:src="@{/images/agendab.jpg}"
+                             alt="Agenda personalizada">
+
+                        <!-- CHAVEIRO -->
+                        <img th:if="${#strings.contains(nome, 'chaveiro')}"
+                             th:src="@{/images/chaveiro.jpg}"
+                             alt="Chaveiro personalizado">
+
+                        <!-- COPO -->
+                        <img th:if="${#strings.contains(nome, 'copo')}"
+                             th:src="@{/images/copo.jpg}"
+                             alt="Copo personalizado">
+
+                        <!-- GARRAFA -->
+                        <img th:if="${#strings.contains(nome, 'garrafa')}"
+                             th:src="@{/images/garrafa.jpg}"
+                             alt="Garrafa personalizada">
+
+                        <!-- MOUSEPAD -->
+                        <img th:if="${#strings.contains(nome, 'mousepad')}"
+                             th:src="@{/images/mousepad.jpg}"
+                             alt="Mousepad personalizado">
+
+                        <!-- PRODUTOS SEM IMAGEM ESPECÍFICA -->
+                        <span class="photo-placeholder"
+                              th:if="${#strings.contains(nome, 'boné')
+                                       or #strings.contains(nome, 'caneta')}">
+                            B&B Personalizados
+                        </span>
+
+                    </div>
+
+                    <!-- INFORMAÇÕES DO PRODUTO -->
+                    <div class="product-info">
+
+                        <!-- CATEGORIA -->
+                        <p class="product-category"
+                           th:text="${produto.categoria}">
+                        </p>
+
+                        <!-- NOME -->
+                        <h3 th:text="${produto.nome}">
+                        </h3>
+
+                        <!-- PREÇO -->
+                        <strong class="price"
+                                th:text="|R$ ${#numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}|">
+                        </strong>
+
+                        <!-- ESTOQUE -->
+                        <p th:text="|Estoque: ${produto.quantidade}|">
+                        </p>
+
+                        <!-- BOTÃO DE VENDA -->
+                        <a class="btn"
+                           th:href="@{/vendas/novo}">
+                            Registrar venda
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="layout-footer">
+        <div class="wrap">
+
+            <div class="fcols">
+                <div>
+                    <h4 class="logo">
+                        B&B <span>Personalizados</span>
+                    </h4>
+
+                    <p>
+                        Produtos personalizados para momentos especiais.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Navegação</h4>
+
+                    <p>
+                        <a th:href="@{/produtos}">Produtos</a>
+                    </p>
+
+                    <p>
+                        <a th:href="@{/vendas/novo}">Registrar venda</a>
+                    </p>
+
+                    <p>
+                        <a th:href="@{/vendas}">Histórico de vendas</a>
+                    </p>
+                </div>
+            </div>
+
+            <p class="copy">
+                © 2026 B&B Personalizados.
+                Todos os direitos reservados.
+            </p>
+
+        </div>
+    </footer>
+
 </body>
 </html>
