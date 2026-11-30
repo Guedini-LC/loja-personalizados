@@ -1,3 +1,4 @@
+
 spring:
   application:
     name: lojapersonalizados
@@ -11,12 +12,11 @@ spring:
     init:
       mode: always
 
-  server:
-    request:
-      header:
-        forwarded:
-          strategy: framework
-    tomcat:
-      use-relative-redirects: true
-      
+server:
+  request:
+    header:
+      forwarded:
+        strategy: framework
+  tomcat:
+    use-relative-redirects: true
       
