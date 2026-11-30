@@ -4,6 +4,7 @@ package com.aulaads.lojapersonalizados.controller;
 import com.aulaads.lojapersonalizados.model.Produto;
 import com.aulaads.lojapersonalizados.model.ProdutoService;
 
+import java.math.BigDecimal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;

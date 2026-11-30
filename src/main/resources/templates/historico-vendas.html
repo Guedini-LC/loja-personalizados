@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Histórico de Vendas</title>
+</head>
+<body>
+
+    <h1>Histórico de vendas</h1>
+
+    <p th:if="${#lists.isEmpty(vendas)}">
+        Nenhuma venda registrada.
+    </p>
+
+    <div th:each="venda : ${vendas}">
+
+        <h2 th:text="'Venda nº ' + ${venda.id}"></h2>
+
+        <p>
+            Data:
+            <span th:text="${#temporals.format(venda.dataVenda, 'dd/MM/yyyy HH:mm')}"></span>
+        </p>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Quantidade</th>
+                    <th>Preço unitário</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="item : ${itensPorVenda[venda.id]}">
+                    <td th:text="${item.nomeProduto}"></td>
+                    <td th:text="${item.quantidade}"></td>
+                    <td th:text="${item.precoUnitario}"></td>
+                    <td th:text="${item.subtotal}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            <strong>Total:</strong>
+            R$ <span th:text="${venda.total}"></span>
+        </p>
+
+        <hr>
+
+    </div>
+
+    <p>
+        <a th:href="@{/vendas/novo}">Registrar nova venda</a>
+    </p>
+
+    <p>
+        <a th:href="@{/produtos}">Voltar aos produtos</a>
+    </p>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Venda</title>
+</head>
+<body>
+
+    <h1>Registrar venda</h1>
+
+    <p th:if="${erro != null}" th:text="${erro}"></p>
+
+    <p th:if="${param.sucesso != null}">
+        Venda registrada com sucesso!
+    </p>
+
+    <form th:action="@{/vendas/salvar}" method="post">
+
+        <h2>Primeiro produto</h2>
+
+        <label for="produto1">Produto:</label>
+
+        <select id="produto1" name="produtoIds" required>
+            <option value="">Selecione um produto</option>
+
+            <option th:each="produto : ${produtos}"
+                    th:value="${produto.id}"
+                    th:text="${produto.nome + ' - Estoque: ' + produto.quantidade}">
+            </option>
+        </select>
+
+        <label for="quantidade1">Quantidade:</label>
+        <input type="number"
+               id="quantidade1"
+               name="quantidades"
+               min="1"
+               value="1"
+               required>
+
+        <h2>Segundo produto (opcional)</h2>
+
+        <label>
+            <input type="checkbox"
+                   id="adicionarSegundo"
+                   onchange="alternarSegundoProduto()">
+            Adicionar outro produto
+        </label>
+
+        <div>
+            <label for="produto2">Produto:</label>
+
+            <select id="produto2" name="produtoIds" disabled required>
+                <option value="">Selecione um produto</option>
+
+                <option th:each="produto : ${produtos}"
+                        th:value="${produto.id}"
+                        th:text="${produto.nome + ' - Estoque: ' + produto.quantidade}">
+                </option>
+            </select>
+
+            <label for="quantidade2">Quantidade:</label>
+            <input type="number"
+                   id="quantidade2"
+                   name="quantidades"
+                   min="1"
+                   value="1"
+                   disabled
+                   required>
+        </div>
+
+        <p>
+            <button type="submit">Confirmar venda</button>
+        </p>
+
+    </form>
+
+    <a th:href="@{/produtos}">Voltar aos produtos</a>
+
+    <script>
+        function alternarSegundoProduto() {
+            const adicionar = document.getElementById("adicionarSegundo").checked;
+
+            document.getElementById("produto2").disabled = !adicionar;
+            document.getElementById("quantidade2").disabled = !adicionar;
+        }
+    </script>
+
+</body>
+</html>
